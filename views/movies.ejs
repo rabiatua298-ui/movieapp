@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movies</title>
+    <link rel="stylesheet" href="/stylesheets/design.css">
+</head>
+<body>
+
+<h1 id="searchHeading">
+  Search Result 
+  <span style="color: gray;">
+    <%= searchQuery || "" %>
+  </span>
+</h1>
+
+<% if (data && data.results && data.results.length > 0) { %>
+
+  <% data.results.forEach((movie) => { %>
+  
+    <div class="container">
+        <div class="container2">
+            <img src="https://image.tmdb.org/t/p/w600_and_h900_bestv2<%= movie.poster_path %>"> 
+        </div>
+
+        <div class="container3">    
+            <h2><%= movie.original_title %></h2>
+            <p><%= movie.overview %></p><br>
+
+            <p><b>Date Published:</b> <%= movie.release_date %></p>
+            <p><b>Total Votes:</b> <%= movie.vote_count %></p>
+            <p><b>Average Rating:</b> <%= movie.vote_average %></p>
+        </div>
+  
+    </div>
+
+  <% }); %>
+
+<% } else { %>
+
+  <p>No movies found.</p>
+
+<% } %>
+
+</body>
+</html>
